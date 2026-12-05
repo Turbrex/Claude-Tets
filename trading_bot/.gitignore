@@ -1,0 +1,5 @@
+.env
+config.yaml
+bot_state.json
+__pycache__/
+*.csv

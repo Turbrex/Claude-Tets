@@ -1,0 +1,22 @@
+# Copy to config.yaml and edit. API keys go in environment variables, never here.
+broker: alpaca            # alpaca (stocks) | robinhood_crypto (crypto)
+mode: dry_run             # dry_run = real quotes, simulated fills. live = real orders (also needs --live)
+symbols: [SPY, QQQ]       # Robinhood crypto symbols look like BTC-USD, ETH-USD
+poll_seconds: 60
+paper_cash: 10000
+state_file: bot_state.json
+
+strategy:
+  fast: 9                 # fast EMA length (bars)
+  slow: 21                # slow EMA length (bars)
+  rsi_period: 14
+  rsi_max_entry: 70       # skip entries when RSI is above this (overbought)
+
+risk:
+  risk_per_trade_pct: 0.01    # lose ~1% of equity if the stop is hit
+  stop_loss_pct: 0.02
+  take_profit_pct: 0.04
+  max_position_pct: 0.20
+  max_open_positions: 3
+  max_trades_per_day: 10
+  daily_loss_limit_pct: 0.03  # stop trading for the day after a 3% drop
